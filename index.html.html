@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ek Chhoti Si Surprise 💖</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #ffe6f0, #ff99cc);
+        color: #333;
+        padding: 20px;
+        overflow-y: auto;
+        min-height: 100vh;
+        position: relative;
+    }
+    h1 {
+        font-size: 3em;
+        color: #ff0066;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 5px #fff;
+    }
+    #message {
+        font-size: 1.4em;
+        margin-top: 30px;
+        line-height: 2em;
+        color: #800040;
+    }
+    button {
+        padding: 18px 36px;
+        font-size: 1.4em;
+        margin: 15px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        z-index: 10;
+        position: relative;
+    }
+    button:hover { transform: scale(1.1); }
+    #yes { background-color: #ff66aa; color: white; box-shadow: 0 0 20px #ff66aa; }
+    #no { background-color: #cccccc; color: white; position: relative; }
+    .heart, .confetti { position: absolute; pointer-events: none; }
+    .heart { animation: float 3s linear forwards; font-size: 24px; }
+    @keyframes float { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-600px) scale(1.5); opacity: 0; } }
+    .final-line { color: #ff0066; font-size: 1.7em; text-shadow: 0 0 15px #ff99cc; animation: glow 1s infinite alternate, shake 0.5s infinite; }
+    @keyframes glow { from { text-shadow: 0 0 10px #ff99cc; } to { text-shadow: 0 0 25px #ff0066; } }
+    @keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 25% { transform: translate(-1px, -2px) rotate(-1deg); } 50% { transform: translate(-3px, 0px) rotate(1deg); } 75% { transform: translate(3px, 2px) rotate(0deg); } 100% { transform: translate(1px, -1px) rotate(1deg); } }
+</style>
+</head>
+<body>
+
+<h1>Ek Chhoti Si Surprise 💖</h1>
+<p>Click karo agar tum curious ho 🥰✨</p>
+
+<button id="yes" onclick="yesClick()">Open 💖</button>
+<button id="no" onmouseover="noMove()">Maybe Later 😅</button>
+
+<div id="message"></div>
+
+<script>
+const lines = [
+"🥹 Meri jaan… mai ne yeh chhoti si surprise tumhare liye banayi hai 💖",
+"Tumhe na jaane ke bawajood mai har pal tumhare bare mein sochta hoon",
+"Tumhari aankhen, tumhari muskaan aur tumhari har baat mere dil ko chhoo jati hai",
+"Mai chahta hoon ke tum jaano ke tum kitni special ho aur koi tumhari jagah nahi le sakta 💞",
+"Mai har din tumhari khushi ki dua karta hoon aur tumhari uniqueness ki tareef karta hoon ✨",
+"Shayad hum ek din milenge aur mai tumhe yeh sab samjhaunga",
+"Lekin filhal mai bas yeh chahta hoon ke tum mehsoos karo ke mai tumhari kadar karta hoon 🥰",
+"Mai tumhe sirf apni zindagi ka ek hissa nahi, balki apni rooh ka ek hissa banana chahta hoon",
+"Har heartbeat tumhare liye, har soch tumhare liye, har dua tumhari khushi ke liye ❤️",
+"Bas yahi chahta hoon ke tum smile karte raho aur khush raho 🌹",
+"Haan kaho aur mehsoos karo ke tum meri duniya ka sabse khoobsurat hissa ho 💫"
+];
+
+let index = 0;
+
+function yesClick() {
+    document.getElementById('message').innerHTML = "";
+    index = 0;
+    const heartInterval = setInterval(createHeart, 200);
+
+    function showLine() {
+        if(index < lines.length) {
+            const messageDiv = document.getElementById('message');
+            if(index === lines.length-1) {
+                messageDiv.innerHTML += `<span class="final-line">${lines[index]}</span><br><br>`;
+                clearInterval(heartInterval);
+                for(let i=0;i<200;i++){
+                    setTimeout(createConfetti, i*10);
+                    setTimeout(createHeartExplosion, i*12);
+                }
+            } else {
+                document.getElementById('message').innerHTML += lines[index] + "<br><br>";
+            }
+            index++;
+            setTimeout(showLine, 2800);
+        }
+    }
+    showLine();
+}
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (22 + Math.random() * 28) + 'px';
+    heart.innerText = '💖';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+}
+
+function createHeartExplosion() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.top = Math.random() * window.innerHeight + 'px';
+    heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+    heart.innerText = '💖';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+}
+
+function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.top = Math.random() * window.innerHeight + 'px';
+    confetti.style.fontSize = (15 + Math.random()*15) + 'px';
+    confetti.style.color = ['#ff0066','#ff66aa','#ffccff','#ffffff'][Math.floor(Math.random()*4)];
+    confetti.innerText = '✨';
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 2000);
+}
+
+function noMove() {
+    const noButton = document.getElementById('no');
+    const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+    noButton.style.position = "absolute";
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+</script>
+</body>
+</html>
